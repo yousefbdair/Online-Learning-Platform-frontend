@@ -1,0 +1,16 @@
+<section class="courses-section" id="courses">
+  <div class="section-heading">
+    <h2>Featured <span>Courses</span></h2>
+    <p>Explore our most popular courses and start learning today.</p>
+  </div>
+
+  <div class="courses-container">
+    @for (course of featured(); track course.id) {
+      <app-course-card [course]="course"></app-course-card>
+    }
+  </div>
+
+  <div class="view-more">
+    <a routerLink="/courses" class="view-more-btn">View More Courses</a>
+  </div>
+</section>

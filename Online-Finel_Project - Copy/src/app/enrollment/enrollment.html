@@ -1,0 +1,64 @@
+<section class="enroll-page">
+  @if (course(); as c) {
+    <div class="enroll-box">
+      @if (!success()) {
+        <h1>Confirm Enrollment</h1>
+        <p class="lead">Review the course details below and confirm your enrollment.</p>
+
+        <div class="summary">
+          <img [src]="c.image" [alt]="c.title" />
+          <div>
+            <h2>{{ c.title }}</h2>
+            <p>By {{ c.instructorName }}</p>
+            <p>{{ c.categoryName }} · {{ c.duration }} · {{ c.lessons.length }} lessons</p>
+          </div>
+        </div>
+
+        <div class="fee-row">
+          <span>Enrollment fee</span>
+          <strong>{{ c.price | currency: 'USD' }}</strong>
+        </div>
+
+        @if (!c.published) {
+          <div class="alert error" role="alert">This course is not available for enrollment.</div>
+        }
+
+        @if (error()) {
+          <div class="alert error" role="alert">
+            {{ error() }}
+            @if (alreadyEnrolled()) {
+              <a [routerLink]="['/learn', c.id]">Open the course</a>
+            }
+          </div>
+        }
+
+        <div class="actions">
+          <a class="btn secondary" [routerLink]="['/courses', c.id]">Back</a>
+          <button
+            type="button"
+            class="btn primary"
+            [disabled]="submitting() || !c.published"
+            (click)="confirm(c)"
+          >
+            {{ submitting() ? 'Processing...' : 'Confirm Enrollment' }}
+          </button>
+        </div>
+      } @else {
+        <div class="alert success" role="status">
+          🎉 You have successfully enrolled in <strong>{{ c.title }}</strong>.
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" routerLink="/my-courses">Go to My Courses</a>
+          <a class="btn secondary" [routerLink]="['/learn', c.id]">Start Learning</a>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="enroll-box not-found">
+      <h1>Course not found</h1>
+      <p>The course you want to enroll in does not exist.</p>
+      <a class="btn primary" routerLink="/courses">Browse courses</a>
+    </div>
+  }
+</section>

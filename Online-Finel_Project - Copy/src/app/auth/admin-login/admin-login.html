@@ -1,0 +1,58 @@
+<div class="auth-container">
+  <div class="overlay"></div>
+
+  <div class="auth-card">
+    <div class="logo">
+      <h2>Edu<span>Learn</span></h2>
+      <p>Administrator Area</p>
+    </div>
+
+    <h1>Admin Login</h1>
+    <p class="subtitle">Sign in to manage the platform</p>
+
+    @if (error()) {
+      <div class="error-msg" role="alert">{{ error() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-group">
+        <label for="email">Admin Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter admin email"
+          [class.invalid]="invalid('email')"
+        />
+        @if (invalid('email')) {
+          <p class="field-error">
+            {{ form.controls.email.hasError('required') ? 'Email is required.' : 'Please enter a valid email address.' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.invalid]="invalid('password')"
+        />
+        @if (invalid('password')) {
+          <p class="field-error">Password is required.</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Logging in...' : 'Login as Admin' }}
+      </button>
+    </form>
+
+    <p class="switch-page">
+      Not an administrator?
+      <a routerLink="/login">Student login</a>
+    </p>
+  </div>
+</div>

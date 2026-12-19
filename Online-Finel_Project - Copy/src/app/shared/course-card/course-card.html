@@ -1,0 +1,16 @@
+<article class="course-card">
+  <a class="img-link" [routerLink]="['/courses', course().id]">
+    <img [src]="course().image" [alt]="course().title" />
+  </a>
+
+  <div class="course-info">
+    <span class="category-tag">{{ course().categoryName }}</span>
+    <h3>{{ course().title }}</h3>
+    <p class="instructor">By {{ course().instructorName }}</p>
+
+    <div class="course-bottom">
+      <span class="price">{{ course().price | currency: 'USD' }}</span>
+      <a class="details-btn" [routerLink]="['/courses', course().id]">View Details</a>
+    </div>
+  </div>
+</article>

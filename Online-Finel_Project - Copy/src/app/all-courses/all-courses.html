@@ -1,0 +1,56 @@
+<section class="all-courses-section">
+  <div class="section-heading">
+    <h1>Explore All <span>Courses</span></h1>
+    <p>Discover courses and improve your skills with us.</p>
+  </div>
+
+  <div class="filters">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search courses by title..."
+      aria-label="Search courses by title"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+
+    <select aria-label="Filter by category" [ngModel]="categoryId()" (ngModelChange)="categoryId.set($event)">
+      <option [ngValue]="0">All categories</option>
+      @for (c of categories(); track c.id) {
+        <option [ngValue]="c.id">{{ c.name }}</option>
+      }
+    </select>
+
+    <select aria-label="Filter by instructor" [ngModel]="instructorId()" (ngModelChange)="instructorId.set($event)">
+      <option [ngValue]="0">All instructors</option>
+      @for (i of instructors(); track i.id) {
+        <option [ngValue]="i.id">{{ i.name }}</option>
+      }
+    </select>
+
+    <select aria-label="Filter by price" [ngModel]="priceRange()" (ngModelChange)="priceRange.set($event)">
+      @for (p of priceFilters; track p.value) {
+        <option [ngValue]="p.value">{{ p.label }}</option>
+      }
+    </select>
+
+    <button type="button" class="reset-btn" (click)="reset()">Reset</button>
+  </div>
+
+  <p class="results-count">
+    {{ filtered().length }} {{ filtered().length === 1 ? 'course' : 'courses' }} found
+  </p>
+
+  @if (filtered().length) {
+    <div class="courses-container">
+      @for (course of filtered(); track course.id) {
+        <app-course-card [course]="course"></app-course-card>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No courses match your search or filters.</p>
+      <button type="button" class="reset-btn" (click)="reset()">Clear filters</button>
+    </div>
+  }
+</section>

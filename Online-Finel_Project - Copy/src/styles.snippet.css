@@ -1,0 +1,21 @@
+/* Add these rules to your global src/styles.css (I did not see your current file, so I did not replace it). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #0b1f3a;
+}
+
+img {
+  max-width: 100%;
+}

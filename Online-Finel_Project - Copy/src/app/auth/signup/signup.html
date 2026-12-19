@@ -1,0 +1,120 @@
+<div class="auth-container">
+  <div class="overlay"></div>
+
+  <div class="auth-card">
+    <div class="logo">
+      <h2>Edu<span>Learn</span></h2>
+      <p>Start Your Journey!</p>
+    </div>
+
+    <h1>Create Account</h1>
+    <p class="subtitle">Join us and start learning today</p>
+
+    @if (error()) {
+      <div class="error-msg" role="alert">{{ error() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="fullName"
+          placeholder="Enter your full name"
+          [class.invalid]="invalid('fullName')"
+        />
+        @if (invalid('fullName')) {
+          <p class="field-error">
+            {{ form.controls.fullName.hasError('required') ? 'Full name is required.' : 'Name must be at least 3 characters.' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.invalid]="invalid('email') || emailTaken()"
+        />
+        @if (emailTaken()) {
+          <p class="field-error">This email is already registered. Try logging in instead.</p>
+        } @else if (invalid('email')) {
+          <p class="field-error">
+            {{ form.controls.email.hasError('required') ? 'Email is required.' : 'Please enter a valid email address.' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          formControlName="phone"
+          placeholder="Enter your phone number"
+          [class.invalid]="invalid('phone')"
+        />
+        @if (invalid('phone')) {
+          <p class="field-error">
+            {{ form.controls.phone.hasError('required') ? 'Phone number is required.' : 'Enter a valid phone number (7-15 digits).' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Create a password"
+          [class.invalid]="invalid('password')"
+        />
+        @if (invalid('password')) {
+          <p class="field-error">
+            {{ form.controls.password.hasError('required') ? 'Password is required.' : 'Password must be at least 6 characters.' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          [class.invalid]="invalid('confirmPassword') || (form.hasError('mismatch') && form.controls.confirmPassword.touched)"
+        />
+        @if (invalid('confirmPassword')) {
+          <p class="field-error">Please confirm your password.</p>
+        } @else if (form.hasError('mismatch') && form.controls.confirmPassword.touched) {
+          <p class="field-error">Passwords do not match.</p>
+        }
+      </div>
+
+      <div class="terms">
+        <label>
+          <input type="checkbox" formControlName="terms" />
+          I agree to the Terms &amp; Conditions
+        </label>
+        @if (invalid('terms')) {
+          <p class="field-error">You must accept the Terms &amp; Conditions.</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="switch-page">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>

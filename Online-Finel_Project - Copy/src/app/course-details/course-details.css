@@ -1,0 +1,288 @@
+:host {
+  display: block;
+}
+
+.details-page {
+  box-sizing: border-box;
+  padding: 60px 8% 80px;
+  background-color: #f8f9fc;
+  min-height: 70vh;
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 40px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* MAIN */
+
+.back-link {
+  display: inline-block;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.category-tag {
+  display: table;
+  background-color: #eaf1ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 38px;
+  color: #0b1f3a;
+}
+
+.description {
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+  color: #475569;
+  font-size: 15px;
+}
+
+h2 {
+  font-size: 22px;
+  color: #0b1f3a;
+  margin: 32px 0 14px;
+}
+
+h2 small {
+  font-size: 14px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.check-list,
+.dot-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.check-list li,
+.dot-list li {
+  position: relative;
+  padding-left: 28px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.dot-list li::before {
+  content: '•';
+  position: absolute;
+  left: 8px;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.lesson-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lesson;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lesson-list li {
+  counter-increment: lesson;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #eef2f7;
+  color: #0b1f3a;
+}
+
+.lesson-list li:last-child {
+  border-bottom: none;
+}
+
+.lesson-title::before {
+  content: counter(lesson) '. ';
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.lesson-duration {
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* SIDE CARD */
+
+.enroll-card {
+  position: sticky;
+  top: 20px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(11, 31, 58, 0.12);
+}
+
+.enroll-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.enroll-body {
+  padding: 22px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 16px;
+}
+
+.enroll-btn {
+  width: 100%;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.enroll-btn:hover:not(:disabled) {
+  background-color: #0b1f3a;
+}
+
+.enroll-btn:disabled {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.note.enrolled {
+  color: #15803d;
+}
+
+.note.enrolled a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.note.unavailable {
+  color: #b91c1c;
+}
+
+.facts {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  border-top: 1px solid #eef2f7;
+}
+
+.facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef2f7;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.facts li:last-child {
+  border-bottom: none;
+}
+
+.facts strong {
+  color: #0b1f3a;
+  text-align: right;
+}
+
+/* NOT FOUND */
+
+.not-found {
+  text-align: center;
+  padding: 80px 0;
+  color: #64748b;
+}
+
+.not-found h1 {
+  font-size: 32px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .enroll-card {
+    position: static;
+    order: -1;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}

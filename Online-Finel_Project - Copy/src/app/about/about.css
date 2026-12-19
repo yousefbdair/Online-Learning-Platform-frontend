@@ -1,0 +1,90 @@
+.about-section {
+  padding: 80px 8%;
+  background-color: #f8f9fc;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+/* TEXT */
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  font-size: 36px;
+  color: #0b1f3a;
+  margin-bottom: 15px;
+}
+
+.about-text h2 span {
+  color: #2563eb;
+}
+
+.subtitle {
+  font-size: 19px;
+  color: #2563eb;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+.learn-btn {
+  display: inline-block;
+  background-color: #0b1f3a;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.learn-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-3px);
+}
+
+/* IMAGE */
+
+.about-image {
+  flex: 1;
+}
+
+.about-image img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(11, 31, 58, 0.15);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .about-container {
+    flex-direction: column;
+  }
+
+  .about-text h2 {
+    font-size: 30px;
+  }
+
+  .about-image img {
+    height: 280px;
+  }
+
+}

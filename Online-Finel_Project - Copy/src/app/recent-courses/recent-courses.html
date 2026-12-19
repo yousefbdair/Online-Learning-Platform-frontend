@@ -1,0 +1,12 @@
+<section class="recent-section" id="recent">
+  <div class="section-heading">
+    <h2>Recently <span>Added</span></h2>
+    <p>Fresh courses just added to the platform.</p>
+  </div>
+
+  <div class="courses-container">
+    @for (course of recent(); track course.id) {
+      <app-course-card [course]="course"></app-course-card>
+    }
+  </div>
+</section>

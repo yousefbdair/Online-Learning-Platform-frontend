@@ -1,0 +1,79 @@
+:host {
+  display: block;
+}
+
+.courses-section {
+  padding: 80px 8%;
+  background-color: #ffffff;
+}
+
+/* Heading */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  color: #0b1f3a;
+  margin: 0 0 12px;
+}
+
+.section-heading h2 span {
+  color: #2563eb;
+}
+
+.section-heading p {
+  color: #64748b;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Courses Container */
+
+.courses-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* View More */
+
+.view-more {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.view-more a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #2563eb;
+  color: white;
+  padding: 13px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.view-more a:hover {
+  background-color: #0b1f3a;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .courses-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .courses-container {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+}

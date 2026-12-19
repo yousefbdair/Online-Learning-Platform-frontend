@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <a routerLink="/" class="logo">
+    <h2>Edu<span>Learn</span></h2>
+  </a>
+
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    </li>
+    <li><a routerLink="/" fragment="about">About Us</a></li>
+    <li><a routerLink="/courses" routerLinkActive="active">Courses</a></li>
+    @if (auth.isLoggedIn()) {
+      <li><a routerLink="/my-courses" routerLinkActive="active">My Courses</a></li>
+    }
+    <li><a routerLink="/" fragment="footer">Contact Us</a></li>
+  </ul>
+
+  <div class="nav-buttons">
+    @if (auth.isLoggedIn()) {
+      <span class="welcome">Hi, {{ firstName() }}</span>
+      <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login" class="login-btn">Login</a>
+      <a routerLink="/signup" class="signup-btn">Register</a>
+    }
+  </div>
+</nav>

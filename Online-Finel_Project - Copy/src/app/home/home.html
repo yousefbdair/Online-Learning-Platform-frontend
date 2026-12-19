@@ -1,0 +1,31 @@
+<section class="hero">
+  <div class="hero-content">
+    <h1>
+      Unlock Your Potential
+      <span>With Online Learning</span>
+    </h1>
+
+    <p>
+      Explore thousands of courses, learn new skills,
+      and take the next step toward your future.
+    </p>
+
+    <form class="search-bar" (ngSubmit)="search()">
+      <input
+        type="search"
+        name="query"
+        [(ngModel)]="query"
+        placeholder="Search courses by title..."
+        aria-label="Search courses by title"
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="hero-actions">
+      <a routerLink="/courses" class="start-btn">Browse Courses</a>
+      @if (!auth.isLoggedIn()) {
+        <a routerLink="/signup" class="register-btn">Register</a>
+      }
+    </div>
+  </div>
+</section>

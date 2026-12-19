@@ -1,0 +1,67 @@
+<section class="my-courses-section">
+  <div class="section-heading">
+    <h1>My <span>Courses</span></h1>
+    <p>Pick up where you left off.</p>
+  </div>
+
+  @if (loading()) {
+    <div class="empty-state">
+      <p>Loading your courses...</p>
+    </div>
+  } @else if (error()) {
+    <div class="empty-state">
+      <p>{{ error() }}</p>
+      <button class="btn primary" (click)="load()">Retry</button>
+    </div>
+  } @else if (items().length) {
+    <div class="courses-list">
+      @for (item of items(); track item.enrollmentId) {
+        <article class="my-course">
+          <img [src]="item.imageUrl || fallbackImage" [alt]="item.title" />
+
+          <div class="my-course-body">
+            <h3>{{ item.title }}</h3>
+            <p class="meta">Instructor: {{ item.instructor || 'Not assigned yet' }}</p>
+            <p class="meta">Enrolled on {{ item.enrollmentDate | date: 'mediumDate' }}</p>
+            <p class="meta">
+              {{ item.completedLessons }} of {{ item.totalLessons }} lessons completed
+            </p>
+
+            <div class="progress-label">
+              <span>Progress</span>
+              <strong>{{ item.progressPercent }}%</strong>
+            </div>
+            <div
+              class="progress-bar"
+              role="progressbar"
+              [attr.aria-valuenow]="item.progressPercent"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="progress-fill" [style.width.%]="item.progressPercent"></div>
+            </div>
+
+            <div class="actions">
+              <a class="btn primary" [routerLink]="['/learn', item.courseId]">Open Course</a>
+
+              @if (item.nextLessonId) {
+                <a
+                  class="btn secondary"
+                  [routerLink]="['/learn', item.courseId]"
+                  [queryParams]="{ lesson: item.nextLessonId }"
+                >
+                  Continue Learning
+                </a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>You are not enrolled in any courses yet.</p>
+      <a class="btn primary" routerLink="/courses">Browse Courses</a>
+    </div>
+  }
+</section>

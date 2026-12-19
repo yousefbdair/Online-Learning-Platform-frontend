@@ -1,0 +1,151 @@
+:host {
+  display: block;
+}
+
+.my-courses-section {
+  box-sizing: border-box;
+  padding: 60px 7% 80px;
+  background-color: #f8f9fc;
+  min-height: 70vh;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h1 {
+  font-size: 38px;
+  color: #0b1f3a;
+  margin: 0 0 10px;
+}
+
+.section-heading h1 span {
+  color: #2563eb;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #64748b;
+}
+
+.courses-list {
+  display: grid;
+  gap: 22px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.my-course {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(11, 31, 58, 0.1);
+}
+
+.my-course img {
+  width: 240px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.my-course-body {
+  flex: 1;
+  padding: 22px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  color: #0b1f3a;
+}
+
+.meta {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 6px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.progress-label strong {
+  color: #2563eb;
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn.primary {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+.btn.primary:hover {
+  background-color: #2563eb;
+}
+
+.btn.secondary {
+  background-color: #eaf1ff;
+  color: #2563eb;
+}
+
+.btn.secondary:hover {
+  background-color: #dbe7ff;
+}
+
+.empty-state {
+  max-width: 500px;
+  margin: 40px auto;
+  text-align: center;
+  color: #64748b;
+}
+
+.empty-state .btn {
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .my-course {
+    flex-direction: column;
+  }
+
+  .my-course img {
+    width: 100%;
+    height: 170px;
+  }
+}

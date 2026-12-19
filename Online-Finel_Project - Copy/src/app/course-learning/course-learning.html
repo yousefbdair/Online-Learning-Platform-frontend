@@ -1,0 +1,111 @@
+@if (loading()) {
+  <section class="missing">
+    <p>Loading course...</p>
+  </section>
+} @else if (data(); as c) {
+  <section class="learning">
+    <aside class="sidebar">
+      <a routerLink="/my-courses" class="back-link">← My Courses</a>
+      <h2>{{ c.courseTitle }}</h2>
+
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Course progress</span>
+          <strong>{{ progress() }}%</strong>
+        </div>
+        <div
+          class="progress-bar"
+          role="progressbar"
+          [attr.aria-valuenow]="progress()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="progress-fill" [style.width.%]="progress()"></div>
+        </div>
+      </div>
+
+      <ol class="lesson-nav">
+        @for (lesson of c.lessons; track lesson.lessonId; let i = $index) {
+          <li>
+            <button
+              type="button"
+              class="lesson-item"
+              [class.active]="lesson.lessonId === selectedId()"
+              [class.done]="lesson.isCompleted"
+              (click)="select(lesson.lessonId)"
+            >
+              <span class="status">{{ lesson.isCompleted ? '✓' : i + 1 }}</span>
+              <span class="name">{{ lesson.title }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    </aside>
+
+    <div class="lesson-content">
+      @if (error()) {
+        <p class="lesson-desc">{{ error() }}</p>
+      }
+
+      @if (current(); as lesson) {
+        <h1>{{ lesson.title }}</h1>
+        <p class="lesson-desc">{{ lesson.description }}</p>
+
+        <h3>Learning materials</h3>
+        @if (materials().length) {
+          <ul class="materials">
+            @for (m of materials(); track m.materialId) {
+              <li>
+                <span [class]="'badge ' + typeOf(m)">{{ typeOf(m) }}</span>
+                <div>
+                  <strong>{{ m.title }}</strong>
+                  <p><a [href]="m.materialUrl" target="_blank" rel="noopener">Open material</a></p>
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="lesson-desc">No materials for this lesson yet.</p>
+        }
+
+        @if (progress() === 100) {
+          <p class="course-done">🎉 Congratulations! You completed this course.</p>
+        }
+
+        <div class="lesson-actions">
+          <button type="button" class="nav-btn" [disabled]="!prev()" (click)="prev() && select(prev()!.lessonId)">
+            ← Previous
+          </button>
+
+          @if (lesson.isCompleted) {
+            <span class="done-badge">✓ Completed</span>
+          } @else {
+            <button
+              type="button"
+              class="complete-btn"
+              [disabled]="saving()"
+              (click)="markCompleted(lesson.lessonId)"
+            >
+              {{ saving() ? 'Saving...' : 'Mark as Completed' }}
+            </button>
+          }
+
+          <button type="button" class="nav-btn" [disabled]="!next()" (click)="next() && select(next()!.lessonId)">
+            Next →
+          </button>
+        </div>
+      } @else {
+        <p>This course has no lessons yet.</p>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="missing">
+    <h1>Could not load the course</h1>
+    @if (error()) {
+      <p>{{ error() }}</p>
+      <button type="button" (click)="load()">Retry</button>
+    }
+    <a routerLink="/my-courses">Back to My Courses</a>
+  </section>
+}
